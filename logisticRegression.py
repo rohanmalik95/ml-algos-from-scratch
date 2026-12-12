@@ -74,12 +74,25 @@ class CustomLogisticRegression:
     def sigmoid_value(self, z):
         return 1/(1 + np.exp(-z))
 
+    def predict(self, testX):
+        answer= np.array([])
+        for row in range(testX.shape[0]):
+            yhat_without_b= 0
+            for col in range(testX.shape[1]):
+                yhat_without_b=yhat_without_b+testX[row, col]*self.w[col]
+            yhat= yhat_without_b + self.b
+            answer= np.append(answer, self.sigmoid_value(yhat))
+        return answer.reshape(-1, 1)
+
+
 obj= CustomLogisticRegression(trainX, trainy, 0.01, 4000, w_init, b_init)
 obj.fit()
-
+pred_y= obj.predict(testX)
+print(f"MAE: {mean_absolute_error(testy, predy)}")
 
 #Sklearn class
 lr= LogisticRegression()
 lr.fit(trainX, trainy)
 pred_y= lr.predict(testX)
 print(f"w: {lr.coef_}, b:{lr.intercept_}")
+print(f"MAE: {mean_absolute_error(testy, pred_y)}")
