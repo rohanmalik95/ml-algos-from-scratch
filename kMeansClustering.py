@@ -24,12 +24,13 @@ class kMeansClustering:
         for i in range(self.iters): 
             trainX= self.cal_dist_and_add_label(centroids, self.trainX)
             updated_centroids= self.update_centroids(trainX)
+            centroids= updated_centroids
+        return trainX
 
     def update_centroids(self, trainX):
         centroids= []
         values= np.unique(trainX[:, -1])
         for i in values:
-            print(f"{i} is in : {np.where(trainX[:, -1]==i)}")
             cent= np.mean(trainX[np.where(trainX[:,-1]==i)[0], :trainX.shape[1]-1], axis= 0)
             centroids.append(cent)
         return np.array(centroids)
@@ -47,6 +48,7 @@ class kMeansClustering:
         label_list= label_list.reshape(-1, 1)
         return np.concat((trainX, label_list), axis= 1)
 
-obj= kMeansClustering(trainX, 4, 100)
-obj.fit()
+obj= kMeansClustering(trainX, 4, 1000)
+result= obj.fit()
+print(result[:, -1])
 
